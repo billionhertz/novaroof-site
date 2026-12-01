@@ -34,6 +34,15 @@ const nextConfig = {
         destination: "/services/preventative-maintenance",
         permanent: true,
       },
+      // Care Plan URLs that 404 today. The live maintenance page stays put.
+      { source: "/care-plan", destination: "/services/roof-care-plan", statusCode: 301 },
+      { source: "/care-plans", destination: "/services/roof-care-plan", statusCode: 301 },
+      { source: "/roof-care-plan", destination: "/services/roof-care-plan", statusCode: 301 },
+      { source: "/roof-care-plans", destination: "/services/roof-care-plan", statusCode: 301 },
+      { source: "/services/care-plan", destination: "/services/roof-care-plan", statusCode: 301 },
+      { source: "/services/care-plans", destination: "/services/roof-care-plan", statusCode: 301 },
+      { source: "/services/roof-care-plans", destination: "/services/roof-care-plan", statusCode: 301 },
+      { source: "/preventative-maintenance", destination: "/services/roof-care-plan", statusCode: 301 },
       // Deduplicate systems pages that overlap canonical services pages
       {
         source: "/systems/membrane-restoration",

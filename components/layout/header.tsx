@@ -24,6 +24,7 @@ const navigation = {
         { name: "All Services", href: "/services" },
         { name: "Commercial Roof Repair", href: "/services/commercial-roof-repair" },
         { name: "Preventative Maintenance", href: "/services/preventative-maintenance" },
+        { name: "Roof Care Plan", href: "/services/roof-care-plan" },
         { name: "Membrane Restoration", href: "/services/membrane-restoration" },
         { name: "Metal Roof Restoration", href: "/services/metal-roof-restoration" },
         { name: "Roof Replacement", href: "/services/commercial-roof-replacement" },
@@ -88,13 +89,13 @@ export function Header() {
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="ghost"
-                    className="flex items-center gap-1 text-foreground hover:text-primary"
+                    className="flex shrink-0 items-center gap-1 whitespace-nowrap px-2 text-foreground hover:text-primary"
                   >
                     {item.name}
                     <ChevronDown className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-48">
+                <DropdownMenuContent align="start" className="w-64">
                   {item.children.map((child) => (
                     <DropdownMenuItem key={child.name} asChild>
                       <Link href={child.href} className="w-full">
@@ -108,7 +109,7 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="px-3 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                className="shrink-0 whitespace-nowrap px-2 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
               >
                 {item.name}
               </Link>
@@ -117,8 +118,11 @@ export function Header() {
         </div>
 
         {/* CTA Button */}
-        <div className="hidden lg:flex lg:items-center lg:gap-4">
-          <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
+        <div className="hidden shrink-0 lg:flex lg:items-center lg:gap-2">
+          <Button asChild variant="outline" size="sm" className="border-[#1F2937] text-[#1F2937]">
+            <Link href="/roof-assessment">Roof Assessment</Link>
+          </Button>
+          <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground">
             <Link href="/get-quote">Get Free Quote</Link>
           </Button>
         </div>
@@ -176,7 +180,12 @@ export function Header() {
                 </Link>
               )
             )}
-            <div className="pt-4">
+            <div className="space-y-2 pt-4">
+              <Button asChild variant="outline" className="w-full border-[#1F2937] text-[#1F2937]">
+                <Link href="/roof-assessment" onClick={() => setMobileMenuOpen(false)}>
+                  Roof Assessment
+                </Link>
+              </Button>
               <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                 <Link href="/get-quote" onClick={() => setMobileMenuOpen(false)}>
                   Get Free Quote
