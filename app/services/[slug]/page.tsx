@@ -193,7 +193,14 @@ export default async function ServicePage({ params }: PageProps) {
                   {faq.question}
                   <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
-                <div className="mt-3 text-gray-600">{faq.answer}</div>
+                <div className="mt-3 text-gray-600">
+                  {faq.answer}{" "}
+                  {faq.link ? (
+                    <Link href={faq.link.href} className="font-medium text-[#1F2937] underline decoration-[#7ED321] underline-offset-4 hover:text-[#7ED321]">
+                      {faq.link.label}
+                    </Link>
+                  ) : null}
+                </div>
               </details>
             ))}
           </div>

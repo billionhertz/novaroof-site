@@ -7,6 +7,7 @@ const footerNavigation = {
   services: [
     { name: "Commercial Roof Repair", href: "/services/commercial-roof-repair" },
     { name: "Preventative Maintenance", href: "/services/preventative-maintenance" },
+    { name: "Roof Care Plan", href: "/services/roof-care-plan" },
     { name: "Membrane Restoration", href: "/services/membrane-restoration" },
     { name: "Metal Roof Restoration", href: "/services/metal-roof-restoration" },
     { name: "Roof Replacement", href: "/services/commercial-roof-replacement" },
@@ -25,6 +26,7 @@ const footerNavigation = {
     { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contact" },
     { name: "Get a Quote", href: "/get-quote" },
+    { name: "Roof Assessment", href: "/roof-assessment" },
   ],
   topLocations: [
     { name: "Harrisonburg", href: "/service-area/harrisonburg" },
