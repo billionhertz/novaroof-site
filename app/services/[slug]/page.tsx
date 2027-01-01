@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd, ServiceJsonLd, FAQJsonLd } from "@/components/seo/json-ld";
 import { COMPANY } from "@/lib/data/company";
 import { services, type Service } from "@/lib/data/services";
+import { getLinksForService } from "@/lib/internal-links";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -74,6 +75,7 @@ export default async function ServicePage({ params }: PageProps) {
   }
 
   const Icon = getServiceIcon(slug);
+  const { guides, projects } = getLinksForService(slug);
   const relatedServices = services.filter((s) =>
     service.relatedServices.includes(s.slug)
   );
@@ -199,6 +201,51 @@ export default async function ServicePage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      {/* Case studies and guides for this service */}
+      {(projects.length > 0 || guides.length > 0) && (
+        <section className="py-16 bg-white border-t border-gray-200">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 grid gap-10 md:grid-cols-2">
+            {projects.length > 0 && (
+              <div>
+                <h2 className="text-2xl font-bold text-[#1F2937] mb-4">Related Projects</h2>
+                <ul className="space-y-3">
+                  {projects.map((project) => (
+                    <li key={project.slug}>
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="font-medium text-[#1F2937] hover:text-[#7ED321] transition-colors"
+                      >
+                        {project.name}
+                      </Link>
+                      <div className="text-sm text-gray-500">
+                        {project.roofType}, {project.location}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {guides.length > 0 && (
+              <div>
+                <h2 className="text-2xl font-bold text-[#1F2937] mb-4">Related Guides</h2>
+                <ul className="space-y-3">
+                  {guides.map((guide) => (
+                    <li key={guide.slug}>
+                      <Link
+                        href={`/blog/${guide.slug}`}
+                        className="font-medium text-[#1F2937] hover:text-[#7ED321] transition-colors"
+                      >
+                        {guide.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Related Services */}
       <section className="py-16 bg-[#F5F5F5]">

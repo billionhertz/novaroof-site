@@ -20,6 +20,26 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/roof-systems/lastrancas",
+        destination: "/projects/los-trancas-woodstock",
+        permanent: true,
+      },
+      {
+        source: "/roof-systems/familydollar",
+        destination: "/projects/family-dollar-china-grove",
+        permanent: true,
+      },
+      // Other old URLs that Google still has on record
+      { source: "/sprayfoam-roof-system", destination: "/systems/spray-foam", permanent: true },
+      { source: "/tpo-roof-system", destination: "/systems/tpo", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+      {
+        source: "/articles/top-flat-roofing-materials",
+        destination: "/blog/commercial-flat-roof-types-pros-cons",
+        permanent: true,
+      },
+      { source: "/articles/:slug*", destination: "/blog", permanent: true },
+      {
         source: "/roof-systems/:slug*",
         destination: "/projects",
         permanent: true,

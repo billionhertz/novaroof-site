@@ -6,7 +6,9 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { generateProjectSchema, SchemaScript } from "@/lib/schema";
 import { FAQJsonLd } from "@/components/seo/json-ld";
 import { COMPANY } from "@/lib/data/company";
-import { projects, getProjectBySlug, getAllProjectSlugs } from "@/lib/projects-data";
+import { services } from "@/lib/data/services";
+import { getProjectBySlug, getAllProjectSlugs } from "@/lib/projects-data";
+import { getRelatedProjects } from "@/lib/internal-links";
 import { getRoofSystemBySlug } from "@/lib/roof-systems-data";
 import { getCityBySlug, isServiceAreaCity } from "@/lib/cities-data";
 import { getServiceAreaForProject } from "@/lib/service-area-pages";
@@ -21,6 +23,11 @@ import {
   Ruler,
   Layers,
 } from "lucide-react";
+
+const RESTORATION_SERVICE: Record<string, string> = {
+  "metal-restoration": "metal-roof-restoration",
+  "membrane-restoration": "membrane-restoration",
+};
 
 const STAGE_LABELS = { before: "Before", during: "During", after: "Finished" } as const;
 
@@ -74,11 +81,13 @@ export default async function ProjectPage({ params }: PageProps) {
     notFound();
   }
 
-  const relatedProjects = projects
-    .filter((p) => p.slug !== slug && p.category === project.category)
-    .slice(0, 3);
+  const relatedProjects = getRelatedProjects(slug, 4);
 
   const roofSystem = getRoofSystemBySlug(project.systemSlug);
+  // Restoration work lives on a service page rather than a /systems page.
+  const restorationService = roofSystem
+    ? undefined
+    : services.find((s) => s.slug === RESTORATION_SERVICE[project.systemSlug]);
   // Only link to cities that have a live service-area page (others redirect).
   const area = getServiceAreaForProject(project.slug);
   const city = area
@@ -356,7 +365,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </Card>
 
               {/* Related Pages: roof system + city (internal linking for SEO) */}
-              {(roofSystem || city) && (
+              {(roofSystem || restorationService || city) && (
                 <Card>
                   <CardContent className="p-6">
                     <h3 className="text-lg font-semibold text-[#1F2937] mb-4">Explore Related</h3>
@@ -370,6 +379,18 @@ export default async function ProjectPage({ params }: PageProps) {
                           <div>
                             <div className="font-medium text-[#1F2937]">{roofSystem.shortName}</div>
                             <div className="text-sm text-gray-500">Learn about this roof system</div>
+                          </div>
+                        </Link>
+                      )}
+                      {restorationService && (
+                        <Link
+                          href={`/services/${restorationService.slug}`}
+                          className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F5F5F5] transition-colors"
+                        >
+                          <Layers className="h-5 w-5 text-[#7ED321] flex-shrink-0" />
+                          <div>
+                            <div className="font-medium text-[#1F2937]">{restorationService.name}</div>
+                            <div className="text-sm text-gray-500">Learn about this service</div>
                           </div>
                         </Link>
                       )}
