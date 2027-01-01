@@ -55,6 +55,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/roof-assessment`,
+      lastModified: "2026-12-01",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/services/roof-care-plan`,
+      lastModified: "2026-12-01",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/services`,
       lastModified: SITE_LAST_UPDATED,
       changeFrequency: "monthly",

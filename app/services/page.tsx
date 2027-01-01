@@ -118,6 +118,33 @@ export default function ServicesPage() {
                 </Link>
               );
             })}
+            <Link href="/services/roof-care-plan">
+              <Card className="h-full hover:shadow-lg transition-all hover:border-[#7ED321]/50 group">
+                <CardContent className="p-6">
+                  <div className="w-14 h-14 rounded-xl bg-[#7ED321]/10 flex items-center justify-center mb-4 group-hover:bg-[#7ED321] transition-colors">
+                    <ClipboardCheck className="h-7 w-7 text-[#7ED321] group-hover:text-white transition-colors" />
+                  </div>
+                  <h2 className="text-xl font-bold text-[#1F2937] group-hover:text-[#7ED321] transition-colors">
+                    Roof Care Plan
+                  </h2>
+                  <p className="mt-2 text-gray-600 text-sm">
+                    Two inspections a year, a photo report, and a written budget outlook. Plans start from $750 a year, priced by roof size.
+                  </p>
+                  <ul className="mt-4 space-y-2">
+                    {["Watch, Protect, and Restore-Ready", "William walks every inspection", "Photo report and inspection log"].map((feature) => (
+                      <li key={feature} className="flex items-start gap-2 text-sm">
+                        <CheckCircle className="h-4 w-4 text-[#7ED321] mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-600">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 flex items-center text-[#7ED321] font-medium">
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
         </div>
       </section>

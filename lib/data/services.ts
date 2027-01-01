@@ -9,7 +9,7 @@ export interface Service {
   whyTrust: string[];
   features: string[];
   process: string[];
-  faqs: Array<{ question: string; answer: string }>;
+  faqs: Array<{ question: string; answer: string; link?: { href: string; label: string } }>;
   relatedServices: string[];
   ctaHeading: string;
   ctaSubheading: string;
@@ -93,7 +93,8 @@ export const services: Service[] = [
       },
       {
         question: "What does a maintenance program cost?",
-        answer: "Maintenance programs are customized based on roof size, system type, and condition. Most commercial buildings fall between $500-$2,000 per year for bi-annual service including minor repairs."
+        answer: "Maintenance programs are customized based on roof size, system type, and condition. Plans start from $750 a year, priced by roof size.",
+        link: { href: "/services/roof-care-plan", label: "See the Roof Care Plan." }
       },
       {
         question: "What happens during a maintenance visit?",
