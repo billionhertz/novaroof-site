@@ -28,6 +28,8 @@ export interface ServiceAreaPage {
   approachHeading: string;
   approach: string;
   faqs: ServiceAreaFaq[];
+  /** Optional extra sections, shown after the approach block */
+  sections?: { heading: string; paragraphs: string[]; link?: { href: string; label: string } }[];
   /** Optional replacement for the "About N miles from our office" sidebar line */
   distanceNote?: string;
 }
@@ -272,30 +274,60 @@ export const serviceAreaPages: ServiceAreaPage[] = [
   },
   {
     slug: "staunton",
-    areaName: "Staunton & Waynesboro",
-    metaTitle: "Commercial Roofing in Staunton & Waynesboro, VA | NovaRoof Projects",
+    areaName: "Staunton & Augusta County",
+    metaTitle: "Commercial Roofing Augusta County VA | Staunton & Fishersville",
     metaDescription:
-      "Commercial EPDM and metal roof restoration in Staunton, Waynesboro, Verona and Augusta County. See recent NovaRoof projects in the area.",
-    headline: "Commercial Roofing in Staunton, Waynesboro & Augusta County",
+      "Commercial roof maintenance, repair and restoration in Staunton, Fishersville, Waynesboro and Verona. See Novaroof jobs in Augusta County: 28,000 sq ft of metal and 12,000 sq ft of EPDM.",
+    headline: "Commercial Roofing in Staunton, Fishersville & Augusta County",
     heroSubtext:
-      "Roof restorations and repairs for commercial buildings across Augusta County, about 25 minutes from our Harrisonburg office.",
+      "Maintenance, repair and restoration for flat and metal commercial roofs, about 25 minutes down I-81 from our Harrisonburg office.",
     intro: [
-      "Staunton, Waynesboro and the rest of Augusta County are a short drive down I-81 from our Harrisonburg office, so this is close-to-home work for us. Recent projects include a downtown Staunton building with an EPDM roof and an agricultural business in Verona with a metal roof.",
-      "Augusta County has a mix of historic downtown buildings with flat roofs and newer metal buildings in the industrial and agricultural areas, and we restore both.",
+      "We work on commercial roofs in Staunton, Fishersville, Waynesboro, Verona and the rest of Augusta County. Two jobs here show the kind of work we do: a 28,000 square foot metal roof at Augusta Seed in Verona, and a 12,000 square foot rubber (EPDM) roof on an office building at One Middlebrook Avenue in Staunton.",
+      "Both roofs were leaking, and both were restored instead of torn off. That isn't the right answer for every roof, but it's worth checking before you pay for a replacement.",
     ],
     projectSlugs: ["one-middlebrook-staunton", "augusta-seed-verona"],
-    towns: ["Staunton", "Waynesboro", "Verona", "Fishersville", "Weyers Cave", "Stuarts Draft", "Grottoes"],
-    buildingsHeading: "Roofs We See Around Staunton and Waynesboro",
+    towns: ["Staunton", "Fishersville", "Waynesboro", "Verona", "Weyers Cave", "Stuarts Draft", "Grottoes"],
+    buildingsHeading: "Roofs We See Around Augusta County",
     buildings:
-      "Downtown Staunton and Waynesboro have many older masonry buildings with low-slope roofs, often EPDM or built-up roofs with parapet walls and internal drains. Out in the county, around Verona, Weyers Cave and Fishersville, there are more metal buildings for agriculture, distribution and light industry.",
-    approachHeading: "How We Approach Augusta County Roofs",
+      "Downtown Staunton and Waynesboro have many older masonry buildings with low-slope roofs, often EPDM or built-up roofs with parapet walls and internal drains. Out in the county, around Verona, Weyers Cave and Fishersville, there are more metal buildings for agriculture, distribution and light industry. The two types fail in different ways. Flat roofs usually leak at seams, flashings and drains. Metal roofs usually leak at fasteners, panel seams and anywhere rust has started.",
+    approachHeading: "Repair, Restore or Replace",
     approach:
-      "For EPDM roofs that are still attached and dry, a restoration that reinforces the seams and coats the membrane can add years of life without a tear-off. For metal buildings, we seal the seams and fasteners, treat any rust, and coat the roof.",
+      "If the problem is in one spot, we repair that spot. If the roof is worn all over but still attached and dry underneath, we can restore it by fixing the seams and details and coating the whole surface. If the insulation is wet or the deck is bad, a coating only hides the problem, and that part of the roof needs to come off. We look at the roof first and tell you which one you have.",
+    sections: [
+      {
+        heading: "Commercial Roof Maintenance in Fishersville and Augusta County",
+        paragraphs: [
+          "A lot of roof leaks start as something small: a clogged drain, a split in a flashing, a fastener that backed out. Found early, those are minor repairs. Left through a winter of freezing and thawing, they turn into wet insulation and stained ceilings.",
+          "Our maintenance visits are scheduled for spring and fall. We check the seams, flashings, drains and penetrations, clear debris, take care of minor repairs while we're up there, and send you a report with photos. Over a few years those reports show you how the roof is aging, so you can plan for a restoration or replacement before it becomes an emergency.",
+        ],
+        link: { href: "/services/preventative-maintenance", label: "How our maintenance program works" },
+      },
+      {
+        heading: "Metal Roofs on Shops, Warehouses and Farm Businesses",
+        paragraphs: [
+          "At Augusta Seed in Verona, rust and leaks on the warehouse roof were putting stored seed at risk. We treated the rust, sealed the fasteners and seams, and coated the full 28,000 square feet with a reflective restoration system. The metal panels stayed in place.",
+          "That approach works when the panels are still sound. If rust has gone through the metal, those panels have to be replaced or covered with a different system.",
+        ],
+        link: { href: "/services/metal-roof-restoration", label: "More about metal roof restoration" },
+      },
+      {
+        heading: "Flat Roofs in Downtown Staunton and Waynesboro",
+        paragraphs: [
+          "The rubber roof at One Middlebrook Avenue had failing seams and sun damage, and water was getting into tenant spaces. We reinforced the seams with fabric, sealed around the penetrations, and put an acrylic coating over the 12,000 square foot roof. There was no tear-off.",
+        ],
+        link: { href: "/services/membrane-restoration", label: "More about membrane restoration" },
+      },
+    ],
     faqs: [
       {
-        question: "Do you cover Waynesboro and the rest of Augusta County?",
+        question: "Do you work in Fishersville, Waynesboro and the rest of Augusta County?",
         answer:
-          "Yes. Waynesboro, Verona, Fishersville, Weyers Cave, Stuarts Draft and the rest of Augusta County are all within easy reach of our Harrisonburg office.",
+          "Yes. Fishersville, Waynesboro, Verona, Weyers Cave, Stuarts Draft and the rest of Augusta County are all within easy reach of our Harrisonburg office.",
+      },
+      {
+        question: "How often should a commercial roof in Augusta County be checked?",
+        answer:
+          "Twice a year, in spring and fall. The fall visit gets drains and seams ready for winter, and the spring visit finds anything that freezing and thawing opened up. It also makes sense to have the roof checked after a heavy wind or hail storm.",
       },
       {
         question: "Can an older EPDM roof be restored?",
@@ -303,9 +335,9 @@ export const serviceAreaPages: ServiceAreaPage[] = [
           "If the membrane is still adhered and the insulation underneath is dry, usually yes. The seams are cleaned and reinforced, and the whole roof is coated. We check for wet insulation first, because coating over a wet roof only hides the problem.",
       },
       {
-        question: "Do you offer free inspections in Staunton and Waynesboro?",
+        question: "Can a rusted metal roof be saved?",
         answer:
-          "Yes. We inspect commercial roofs in the area at no charge and walk you through the options, from repair to restoration to replacement.",
+          "Often. Surface rust can be treated, and leaking fasteners and seams can be sealed before the roof is coated. Panels that have rusted through need to be replaced or covered with a different system.",
       },
     ],
   },
