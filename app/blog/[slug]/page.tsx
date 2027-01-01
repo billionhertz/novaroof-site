@@ -14,6 +14,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { COMPANY } from "@/lib/data/company";
+import { services } from "@/lib/data/services";
+import { getRelatedPosts, getServiceSlugForPost } from "@/lib/internal-links";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -193,7 +195,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const recentPosts = getRecentBlogPosts(6).filter((p) => p.slug !== slug);
-  const relatedPosts = recentPosts.slice(0, 3);
+  const relatedPosts = getRelatedPosts(slug, 3);
+  const relatedService = services.find((s) => s.slug === getServiceSlugForPost(slug));
 
   const formattedDate = new Date(post.publishedDate).toLocaleDateString(
     "en-US",
@@ -332,6 +335,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     </ul>
                   </CardContent>
                 </Card>
+
+                {/* Related service */}
+                {relatedService && (
+                  <Card className="border-0 shadow-md">
+                    <CardContent className="p-6">
+                      <h3 className="font-bold text-[#1F2937] mb-4">Related Service</h3>
+                      <Link
+                        href={`/services/${relatedService.slug}`}
+                        className="text-sm font-medium text-[#1F2937] hover:text-[#7ED321] transition-colors"
+                      >
+                        {relatedService.name}
+                      </Link>
+                    </CardContent>
+                  </Card>
+                )}
 
                 {/* Recent Posts */}
                 <Card className="border-0 shadow-md">

@@ -97,8 +97,8 @@ export default function ProjectsPage() {
           </div>
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             {[
-              { name: "Membrane Restoration", href: "/systems/membrane-restoration" },
-              { name: "Metal Restoration", href: "/systems/metal-restoration" },
+              { name: "Membrane Restoration", href: "/services/membrane-restoration" },
+              { name: "Metal Restoration", href: "/services/metal-roof-restoration" },
               { name: "Spray Foam", href: "/systems/spray-foam" },
               { name: "TPO Roofing", href: "/systems/tpo" },
               { name: "PVC Roofing", href: "/systems/pvc" },

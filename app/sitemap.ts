@@ -11,6 +11,14 @@ import { COMPANY } from "@/lib/data/company";
 // time — only from real, stable content dates or this constant.
 const SITE_LAST_UPDATED = "2026-09-09";
 
+// Real dates of the last significant change per page type. Update these when
+// the content, structured data or links on that page type actually change.
+const HOME_LAST_UPDATED = "2026-11-13"; // real job photos
+const AREA_PAGES_LAST_UPDATED = "2026-10-28"; // rebuilt around local projects
+const LINKED_PAGES_LAST_UPDATED = "2027-01-01"; // related projects, guides and services added
+
+const latest = (a: string, b: string) => (a > b ? a : b);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = COMPANY.url;
 
@@ -18,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: SITE_LAST_UPDATED,
+      lastModified: HOME_LAST_UPDATED,
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -81,7 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Service pages
   const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: SITE_LAST_UPDATED,
+    lastModified: LINKED_PAGES_LAST_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -97,23 +105,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Location pages
   const locationPages: MetadataRoute.Sitemap = SERVICE_AREA_CITY_SLUGS.map((slug) => ({
     url: `${baseUrl}/service-area/${slug}`,
-    lastModified: SITE_LAST_UPDATED,
+    lastModified: AREA_PAGES_LAST_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
-  // Blog post pages — use each post's real published date
+  // Blog post pages — published date, or the last significant change if later
   const blogPostPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: post.publishedDate,
+    lastModified: latest(post.publishedDate, LINKED_PAGES_LAST_UPDATED),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
-  // Project case study pages — use completed year when available
+  // Project case study pages — when the page changed, not when the job was done
   const projectPages: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: project.completedYear ? `${project.completedYear}-01-01` : SITE_LAST_UPDATED,
+    lastModified: LINKED_PAGES_LAST_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.5,
   }));
