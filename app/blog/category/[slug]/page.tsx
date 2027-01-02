@@ -173,11 +173,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 <CardContent className="p-6">
                   <h3 className="font-bold mb-2">Need Roof Help?</h3>
                   <p className="text-sm text-gray-300 mb-4">
-                    Get a free inspection and honest assessment of your commercial roof.
+                    Small problems cost less when they&apos;re found early. Tell us about your roof and we&apos;ll go over the options.
                   </p>
                   <Button asChild className="w-full bg-[#7ED321] hover:bg-[#6BC11A] text-[#1F2937]">
                     <Link href="/get-quote">
-                      Book Free Inspection
+                      Get a Quote
                     </Link>
                   </Button>
                 </CardContent>

@@ -15,6 +15,8 @@ export interface BlogPost {
   publishedDate: string;
   readTime: string;
   tags: string[];
+  /** Optional photo for social sharing and structured data */
+  image?: string;
 }
 
 export interface BlogCategory {
@@ -31,6 +33,72 @@ export const blogCategories: BlogCategory[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  // Job stories
+  {
+    id: "21",
+    slug: "solar-panels-commercial-roof-replacement",
+    title: "What Happens to Solar Panels When Your Commercial Roof Needs Replacing?",
+    excerpt: "The panels come off, the new roof goes down, and the panels go back on. Here's how we did it at a skating rink in Harrisonburg, and what to ask before you start.",
+    content: `If your building has solar on the roof and the roof underneath is wearing out, the panels have to come off before a new roof can go down. Then they go back on. It's a normal job, but it takes more planning than a plain re-roof.
+
+We did this in 2026 at [Funky's Skate Center](/projects/funkys-skate-center-harrisonburg), a roller rink in Harrisonburg. Here's how it went, and what to ask before you start one of your own.
+
+## The Roof We Started With
+
+One section of the building, about 5,800 square feet, had a low-slope metal roof with a solar array across it. The metal was old. You could see rust running along the ribs and around the fasteners.
+
+![Two workers lifting a solar panel off a rusted metal roof covered in rows of panels](/projects/funkys-skate-center-harrisonburg/01-before.webp)
+
+Aging metal roofs tend to leak at the laps, fasteners and edges. With solar on top, those are also the spots you can't get to. That's why the whole array had to move.
+
+## What Happens to the Panels
+
+We stored the panels right there on the roof. We took them down, stacked them, and wrapped and strapped the stacks so they were protected while we worked.
+
+![Stacks of solar panels wrapped in plastic and strapped together on new white roofing, next to bare metal roofing](/projects/funkys-skate-center-harrisonburg/07-during.webp)
+
+Working in sections is what makes this possible. Part of the new roof goes down, the stacks sit on the finished part, and the crew moves on to the next area. It can save money, too. New York City's [solar guide for building owners](https://www.nyc.gov/assets/hpd/downloads/pdfs/services/solar-pv-system-owners-guide.pdf) says removal and reinstallation costs can drop significantly when the work is done in sections and the equipment is stored on the roof.
+
+## The New Roof
+
+We didn't tear off the old metal. We installed a TPO retrofit system over it. TPO is a white membrane with seams that are welded together with heat, so the ribs, laps and fasteners that usually leak end up under one continuous surface. You can read more on our [TPO roofing page](/systems/tpo).
+
+Once the membrane was finished, the panels went back on their racking.
+
+![Two workers reinstalling rows of solar panels on metal racking over a new white roof](/projects/funkys-skate-center-harrisonburg/10-after.webp)
+
+## Can You Just Repair the Roof Instead?
+
+Sometimes. If the leak is in one place and you can reach it, a [repair](/services/commercial-roof-repair) may be all you need. If the roof is worn out across the whole area under the array, patching the edges only puts off the day the panels have to come down.
+
+The expensive mistake is paying to move the panels twice. If they're coming off anyway, that's the time to put down a roof you expect to last as long as the solar will.
+
+## Planning Solar on an Older Roof
+
+Look at the roof before you sign the solar contract. The National Renewable Energy Laboratory [puts the life of a solar system at 30 years or more](https://docs.nrel.gov/docs/fy24osti/90029.pdf). It recommends against installing panels on a roof with less than 10 years left, and says the best practice is a roof with 30 or more.
+
+If your roof is somewhere in between, get it fixed or replaced first. It's a much simpler job with nothing on top of it.
+
+## Questions to Ask Before the Work Starts
+
+- **Who disconnects and reconnects the system?** That's electrical work and should be done by a qualified solar or electrical contractor.
+- **Who owns the panels?** If they're leased, the leasing company needs to agree before anyone moves them.
+- **Will moving the panels affect their warranty?** Ask the installer or manufacturer, and get the answer in writing.
+- **Does the new roof's warranty allow solar on top?** Ask how the racking has to be attached so it doesn't cause a leak or a warranty problem.
+- **Where will the panels be stored?** On the roof is easiest when there's room and the roof can carry the weight.
+- **Who tests the system afterward?** You want to know every panel is producing before the crew leaves.
+
+## Have Solar and a Roof You're Worried About?
+
+Keeping up with [roof maintenance](/services/preventative-maintenance) matters more once solar goes on, because small problems are harder to see and harder to reach. If you're not sure what shape your roof is in, [tell us about the building](/contact) and we'll talk through the options.`,
+    category: { name: "Roof Systems", slug: "roof-systems" },
+    author: { name: "Novaroof Team", slug: "novaroof-team" },
+    publishedDate: "2027-01-02",
+    readTime: "3 min",
+    tags: ["solar", "TPO", "metal roof", "roof replacement", "Harrisonburg"],
+    image: "/projects/funkys-skate-center-harrisonburg/10-after.webp",
+  },
+
   // CATEGORY: Roof Restoration
   {
     id: "1",

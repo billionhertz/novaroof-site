@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { Calendar, User, ArrowLeft, Tag, Clock } from "lucide-react";
 import {
@@ -50,9 +51,19 @@ export async function generateMetadata({
       type: "article",
       publishedTime: post.publishedDate,
       authors: [post.author.name],
-      images: [{ url: COMPANY.image }],
+      images: [{ url: post.image ? `${COMPANY.url}${post.image}` : COMPANY.image }],
     },
   };
+}
+
+// Turns **bold** and [text](url) into HTML. Post content lives in the repo.
+function inline(text: string): string {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_match, label: string, href: string) => {
+      const external = href.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+      return `<a href="${href}"${external} class="font-medium text-[#1F2937] underline decoration-[#7ED321] underline-offset-4 hover:text-[#7ED321]">${label}</a>`;
+    });
 }
 
 // Simple markdown-like content renderer
@@ -147,11 +158,21 @@ function renderContent(content: string) {
         </h3>
       );
     }
+    // Photos: ![alt text](/path)
+    else if (/^!\[[^\]]*\]\([^)]+\)$/.test(trimmedLine)) {
+      flushList();
+      const [, alt, src] = trimmedLine.match(/^!\[([^\]]*)\]\(([^)]+)\)$/)!;
+      elements.push(
+        <div key={key++} className="relative my-6 aspect-video overflow-hidden rounded-lg">
+          <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+        </div>
+      );
+    }
     // List items
     else if (trimmedLine.startsWith("- **") || trimmedLine.startsWith("- ")) {
       const content = trimmedLine.slice(2);
       // Handle bold items
-      const processed = content.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      const processed = inline(content);
       currentList.push(processed);
     }
     // Bold text lines
@@ -167,8 +188,7 @@ function renderContent(content: string) {
     else if (trimmedLine.length > 0) {
       flushList();
       // Process inline bold and other formatting
-      const processed = trimmedLine
-        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      const processed = inline(trimmedLine)
         .replace(/\*([^*]+)\*/g, "<em>$1</em>");
       elements.push(
         <p
@@ -207,8 +227,25 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     }
   );
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedDate,
+    image: post.image ? `${COMPANY.url}${post.image}` : COMPANY.image,
+    mainEntityOfPage: `${COMPANY.url}/blog/${slug}`,
+    author: { "@type": "Organization", name: COMPANY.name, url: COMPANY.url },
+    publisher: {
+      "@type": "Organization",
+      name: COMPANY.name,
+      logo: { "@type": "ImageObject", url: COMPANY.logo },
+    },
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <Breadcrumbs
         items={[
           { label: "Blog", href: "/blog" },
@@ -382,11 +419,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <CardContent className="p-6">
                     <h3 className="font-bold mb-2">Need Roof Help?</h3>
                     <p className="text-sm text-gray-300 mb-4">
-                      Get a free inspection and honest assessment of your commercial roof.
+                      Small problems cost less when they&apos;re found early. Tell us about your roof and we&apos;ll go over the options.
                     </p>
                     <Button asChild className="w-full bg-[#7ED321] hover:bg-[#6BC11A] text-[#1F2937]">
                       <Link href="/get-quote">
-                        Book Free Inspection
+                        Get a Quote
                       </Link>
                     </Button>
                   </CardContent>
