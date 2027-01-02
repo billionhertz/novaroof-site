@@ -111,7 +111,7 @@ export default async function ServiceAreaPage({ params }: PageProps) {
               href="/get-quote"
               className="w-full sm:w-auto px-8 py-4 bg-[#7ED321] text-white text-lg font-semibold rounded-lg hover:bg-[#6BC11A] transition-colors"
             >
-              Get Your Free Inspection
+              Get a Quote
             </Link>
             <a
               href={`tel:${COMPANY.phone}`}
@@ -154,7 +154,7 @@ export default async function ServiceAreaPage({ params }: PageProps) {
                     Recent {page.areaName}-Area Projects
                   </h2>
                   <p className="text-gray-600 mb-6">
-                    Real jobs our crew has completed in and around {page.areaName}, with photos from start to finish.
+                    Real jobs our crew has completed in and around {page.areaName}.
                   </p>
                   <div className="grid gap-6 sm:grid-cols-2">
                     {localProjects.map((project) => (
@@ -218,6 +218,27 @@ export default async function ServiceAreaPage({ params }: PageProps) {
                 )}
               </div>
 
+              {/* Extra local sections */}
+              {page.sections?.map((section) => (
+                <div key={section.heading}>
+                  <h2 className="text-2xl font-bold text-[#1F2937] mb-4">{section.heading}</h2>
+                  <div className="space-y-4">
+                    {section.paragraphs.map((para, i) => (
+                      <p key={i} className="text-gray-600 leading-relaxed">{para}</p>
+                    ))}
+                  </div>
+                  {section.link && (
+                    <Link
+                      href={section.link.href}
+                      className="mt-4 inline-flex items-center font-semibold text-[#1F2937] underline decoration-[#7ED321] underline-offset-4 hover:text-[#7ED321]"
+                    >
+                      {section.link.label}
+                      <ArrowRight className="ml-1 h-4 w-4" />
+                    </Link>
+                  )}
+                </div>
+              ))}
+
               {/* Towns */}
               <div>
                 <h2 className="text-xl font-bold text-[#1F2937] mb-4">Towns We Cover Near {page.areaName}</h2>
@@ -250,14 +271,14 @@ export default async function ServiceAreaPage({ params }: PageProps) {
 
               {/* CTA */}
               <div className="p-6 rounded-xl bg-[#7ED321]/10 border border-[#7ED321]/20">
-                <h2 className="text-xl font-bold text-[#1F2937]">Schedule a Free {page.areaName} Roof Inspection</h2>
+                <h2 className="text-xl font-bold text-[#1F2937]">Talk to Us About Your Roof</h2>
                 <p className="mt-2 text-gray-600">
                   We&apos;ll look at your roof, document what we find with photos, and give you repair, restoration or replacement options with pricing.
                 </p>
                 <div className="mt-4 flex flex-col sm:flex-row gap-4">
                   <Button asChild className="bg-[#7ED321] hover:bg-[#6BC11A] text-white font-semibold">
                     <Link href="/get-quote">
-                      Schedule Inspection
+                      Get a Quote
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>

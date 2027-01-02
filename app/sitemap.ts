@@ -105,7 +105,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Location pages
   const locationPages: MetadataRoute.Sitemap = SERVICE_AREA_CITY_SLUGS.map((slug) => ({
     url: `${baseUrl}/service-area/${slug}`,
-    lastModified: AREA_PAGES_LAST_UPDATED,
+    lastModified: slug === "staunton" ? LINKED_PAGES_LAST_UPDATED : AREA_PAGES_LAST_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
