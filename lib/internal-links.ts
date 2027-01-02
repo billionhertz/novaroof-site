@@ -89,6 +89,7 @@ const SERVICE_LINKS: Record<string, { guides: string[]; projects: string[] }> = 
   },
   "commercial-roof-replacement": {
     guides: [
+      "solar-panels-commercial-roof-replacement",
       "tpo-vs-epdm-vs-pvc-which-is-best",
       "commercial-flat-roof-types-pros-cons",
       "what-to-look-for-in-a-commercial-roofing-contractor",
@@ -118,4 +119,9 @@ export function getLinksForService(serviceSlug: string) {
 /** The service page a guide belongs to, for the link back. */
 export function getServiceSlugForPost(postSlug: string): string | undefined {
   return Object.keys(SERVICE_LINKS).find((slug) => SERVICE_LINKS[slug].guides.includes(postSlug));
+}
+
+/** A guide that tells the story of this project, if one links to it. */
+export function getGuideForProject(projectSlug: string): BlogPost | undefined {
+  return blogPosts.find((post) => post.content.includes(`](/projects/${projectSlug})`));
 }

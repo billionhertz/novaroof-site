@@ -8,7 +8,7 @@ import { FAQJsonLd } from "@/components/seo/json-ld";
 import { COMPANY } from "@/lib/data/company";
 import { services } from "@/lib/data/services";
 import { getProjectBySlug, getAllProjectSlugs } from "@/lib/projects-data";
-import { getRelatedProjects } from "@/lib/internal-links";
+import { getGuideForProject, getRelatedProjects } from "@/lib/internal-links";
 import { getRoofSystemBySlug } from "@/lib/roof-systems-data";
 import { getCityBySlug, isServiceAreaCity } from "@/lib/cities-data";
 import { getServiceAreaForProject } from "@/lib/service-area-pages";
@@ -16,6 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle,
   Phone,
   MapPin,
@@ -82,6 +83,7 @@ export default async function ProjectPage({ params }: PageProps) {
   }
 
   const relatedProjects = getRelatedProjects(slug, 4);
+  const guide = getGuideForProject(slug);
 
   const roofSystem = getRoofSystemBySlug(project.systemSlug);
   // Restoration work lives on a service page rather than a /systems page.
@@ -365,7 +367,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </Card>
 
               {/* Related Pages: roof system + city (internal linking for SEO) */}
-              {(roofSystem || restorationService || city) && (
+              {(roofSystem || restorationService || city || guide) && (
                 <Card>
                   <CardContent className="p-6">
                     <h3 className="text-lg font-semibold text-[#1F2937] mb-4">Explore Related</h3>
@@ -391,6 +393,18 @@ export default async function ProjectPage({ params }: PageProps) {
                           <div>
                             <div className="font-medium text-[#1F2937]">{restorationService.name}</div>
                             <div className="text-sm text-gray-500">Learn about this service</div>
+                          </div>
+                        </Link>
+                      )}
+                      {guide && (
+                        <Link
+                          href={`/blog/${guide.slug}`}
+                          className="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F5F5F5] transition-colors"
+                        >
+                          <BookOpen className="h-5 w-5 text-[#7ED321] flex-shrink-0" />
+                          <div>
+                            <div className="font-medium text-[#1F2937]">{guide.title}</div>
+                            <div className="text-sm text-gray-500">How this job was done</div>
                           </div>
                         </Link>
                       )}
